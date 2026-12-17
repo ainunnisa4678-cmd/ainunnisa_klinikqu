@@ -1,0 +1,350 @@
+{
+  "info": {
+    "_postman_id": "a7f3b90c-1c2d-4e5f-8a9b-251011701031",
+    "name": "KlinikQ REST API v1",
+    "description": "Koleksi Postman untuk pengujian RESTful API KlinikQ (Sistem Reservasi Poliklinik). Menggunakan Laravel Sanctum Bearer Token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "reservasi_id",
+      "value": "1"
+    },
+    {
+      "key": "dokter_id",
+      "value": "1"
+    },
+    {
+      "key": "jadwal_id",
+      "value": "2"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Login API (Sanctum Token)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"budi@klinikq.test\",\n  \"password\": \"password\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Login Berhasil",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Login API berhasil.\",\n  \"data\": {\n    \"token\": \"1|exampleSanctumToken\",\n    \"token_type\": \"Bearer\",\n    \"user\": {\n      \"id\": 2,\n      \"name\": \"Budi Santoso\",\n      \"email\": \"budi@klinikq.test\",\n      \"role\": \"pasien\"\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Profil User Terautentikasi",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/user",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "user"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Profil User",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Profil pengguna berhasil diambil.\",\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"Budi Santoso\",\n    \"email\": \"budi@klinikq.test\",\n    \"role\": \"pasien\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Daftar Jadwal Dokter",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/jadwal-dokters?tersedia=1&per_page=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "jadwal-dokters"],
+          "query": [
+            {
+              "key": "tersedia",
+              "value": "1"
+            },
+            {
+              "key": "per_page",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Daftar Jadwal Dokter",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar jadwal dokter berhasil diambil.\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": 2,\n        \"tanggal\": \"2026-12-18\",\n        \"jam_mulai\": \"08:30\",\n        \"jam_selesai\": \"09:00\",\n        \"kuota_pasien\": 3,\n        \"sisa_kuota_harian\": 2,\n        \"slot_tersedia\": true,\n        \"dokter\": {\n          \"id\": 1,\n          \"nama_dokter\": \"dr. Andi Wijaya\",\n          \"spesialisasi\": \"Dokter Umum\",\n          \"poli\": {\n            \"id\": 1,\n            \"nama_poli\": \"Poli Umum\"\n          }\n        }\n      }\n    ],\n    \"meta\": {\n      \"current_page\": 1,\n      \"last_page\": 1,\n      \"per_page\": 10,\n      \"total\": 5\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. Jadwal Milik Dokter Tertentu",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/dokters/{{dokter_id}}/jadwal",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "dokters", "{{dokter_id}}", "jadwal"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Jadwal Dokter Spesifik",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar jadwal dokter berhasil diambil.\",\n  \"data\": {\n    \"dokter\": {\n      \"id\": 1,\n      \"nama_dokter\": \"dr. Andi Wijaya\",\n      \"spesialisasi\": \"Dokter Umum\"\n    },\n    \"jadwals\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. Daftar Reservasi (Filter & Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/reservasis?per_page=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "reservasis"],
+          "query": [
+            {
+              "key": "per_page",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Daftar Reservasi",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar reservasi berhasil diambil.\",\n  \"data\": {\n    \"items\": [],\n    \"meta\": {\n      \"current_page\": 1,\n      \"last_page\": 1,\n      \"per_page\": 10,\n      \"total\": 1\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Buat Reservasi Baru",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "jadwal_dokter_id",
+              "value": "{{jadwal_id}}",
+              "type": "text"
+            },
+            {
+              "key": "keluhan",
+              "value": "Pusing dan mual sejak pagi",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/reservasis",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "reservasis"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Reservasi Dibuat",
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Reservasi berhasil dibuat.\",\n  \"data\": {\n    \"id\": 3,\n    \"nomor_antrian\": 2,\n    \"keluhan\": \"Pusing dan mual sejak pagi\",\n    \"status\": \"menunggu\",\n    \"surat_rujukan_url\": null\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. Pesan Slot Jadwal Dokter",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keluhan\": \"Kontrol rutin tekanan darah\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/jadwal-dokters/{{jadwal_id}}/reservasi",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "jadwal-dokters", "{{jadwal_id}}", "reservasi"]
+        }
+      },
+      "response": [
+        {
+          "name": "422 Slot Sudah Dipesan",
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "body": "{\n  \"success\": false,\n  \"message\": \"Slot jadwal dokter ini sudah dipesan oleh pasien lain.\",\n  \"data\": {\n    \"errors\": {\n      \"jadwal_dokter_id\": [\n        \"Slot jadwal dokter ini sudah dipesan oleh pasien lain.\"\n      ]\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "8. Detail Reservasi",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/reservasis/{{reservasi_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "reservasis", "{{reservasi_id}}"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Detail Reservasi",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Detail reservasi berhasil diambil.\",\n  \"data\": {\n    \"id\": 1,\n    \"nomor_antrian\": 1,\n    \"keluhan\": \"Demam dan batuk sejak dua hari lalu.\",\n    \"status\": \"dikonfirmasi\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "9. Ubah Data / Status Reservasi",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keluhan\": \"Demam tinggi disertai batuk kering\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/reservasis/{{reservasi_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "reservasis", "{{reservasi_id}}"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Reservasi Diperbarui",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Data reservasi berhasil diperbarui.\",\n  \"data\": {\n    \"id\": 1,\n    \"keluhan\": \"Demam tinggi disertai batuk kering\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "10. Batalkan / Hapus Reservasi",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/reservasis/{{reservasi_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "reservasis", "{{reservasi_id}}"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Reservasi Dibatalkan",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Reservasi berhasil dibatalkan.\",\n  \"data\": {\n    \"id\": 1,\n    \"status\": \"batal\"\n  }\n}"
+        }
+      ]
+    }
+  ]
+}
