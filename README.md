@@ -169,3 +169,9 @@ Berikut 3 kasus masalah yang diuji, dianalisis, dan diperbaiki selama pengembang
    ```
 4. Pastikan folder `storage/` dan `bootstrap/cache/` memiliki izin tulis (writable) untuk web server.
 5. Status saat ini: berjalan di lingkungan lokal Laragon (`http://localhost:8000` / `http://127.0.0.1:8000`); URL produksi dapat ditambahkan di sini setelah di-deploy ke hosting/VPS.
+
+---
+
+## Repositori GitHub
+
+- https://github.com/ainunnisa4678-cmd/ainunnisa_klinikqu
