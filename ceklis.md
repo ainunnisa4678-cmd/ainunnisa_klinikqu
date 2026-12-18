@@ -151,7 +151,7 @@ Proyek: `uas_rekayasaweb_251011701031` (Tema NIM digit terakhir **1**: **KlinikQ
 - [x] Commit 5: `feat: menambahkan reservasi dan aturan bisnis`
 - [x] Commit 6: `feat: menambahkan REST API dan integrasi dashboard`
 - [x] Commit 7: `test: menambahkan automated test dan dokumentasi`
-- [ ] Push ke GitHub dan siapkan link repositori (perlu remote GitHub pengguna)
+- [x] Push ke GitHub dan siapkan link repositori (`https://github.com/ainunnisa4678-cmd/ainunnisa_klinikqu`)
 
 ### 5.4 Deployment (Opsional / Jika Di-deploy)
 - [ ] Menyiapkan hosting/VPS dengan versi PHP dan ekstensi yang sesuai
